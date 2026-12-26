@@ -1,0 +1,4 @@
+id=performance_d2s
+name=Exynos 9825 Smoothness, Frame Pacing & Fast-Boot Performance Suite
+author=UN1CA-d2s-OneUI9
+description=Optimizes Mali-G76 Vulkan rendering, 60Hz SurfaceFlinger frame pacing, ART speed-profile dex2oat, 12GB RAM LMKD/ZRAM/App Freezer, and UFS 3.0 I/O for Note 10+ (d2s).

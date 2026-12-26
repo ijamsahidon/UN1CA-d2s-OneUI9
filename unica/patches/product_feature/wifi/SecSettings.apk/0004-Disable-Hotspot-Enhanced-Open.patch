@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ImpulseROM <noreply@localhost>
+Subject: [PATCH] Disable Hotspot Enhanced Open
+
+setSecurityTypeEntryArrays() picks the security-type arrays without 'Enhanced Open'
+(resource ids resolved by name from public.xml). Rebased onto One UI 8.5 DZF3.
+---
+ smali_classes2/com/samsung/android/settings/wifi/mobileap/configure/WifiApConfigureSecurityDropDownController.smali | changed
+ 1 file changed
+
+--- a/smali_classes2/com/samsung/android/settings/wifi/mobileap/configure/WifiApConfigureSecurityDropDownController.smali
++++ b/smali_classes2/com/samsung/android/settings/wifi/mobileap/configure/WifiApConfigureSecurityDropDownController.smali
+@@ -168,7 +168,7 @@
+ 
+     move-result-object p1
+ 
+-    const v0, 0x7f0301e9
++    const v0, 0x7f0301ea
+ 
+     invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -189,7 +189,7 @@
+ 
+     move-result-object p1
+ 
+-    const v0, 0x7f0301f5
++    const v0, 0x7f0301fd
+ 
+     invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -210,7 +210,7 @@
+ 
+     move-result-object p1
+ 
+-    const v0, 0x7f0301f4
++    const v0, 0x7f0301f7
+ 
+     invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+-- 
+2.43.0
+

@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ImpulseROM <noreply@localhost>
+Subject: [PATCH] Disable DualAP support
+
+isWifiApEnabledWithDualBand() always returns false; the old body stays as dead code so the
+DEX inventory is unchanged. Rebased onto One UI 8.5 DZF3.
+---
+ smali/com/samsung/android/server/wifi/ap/SemSoftApConfiguration.smali | changed
+ 1 file changed
+
+--- a/smali/com/samsung/android/server/wifi/ap/SemSoftApConfiguration.smali
++++ b/smali/com/samsung/android/server/wifi/ap/SemSoftApConfiguration.smali
+@@ -2649,6 +2649,10 @@
+ .method public isWifiApEnabledWithDualBand()Z
+     .locals 3
+ 
++    const/4 v0, 0x0
++
++    return v0
++
+     iget-object p0, p0, Lcom/samsung/android/server/wifi/ap/SemSoftApConfiguration;->mWifiApServiceImpl:Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;->getSoftApConfiguration()Landroid/net/wifi/SoftApConfiguration;
+-- 
+2.43.0
+

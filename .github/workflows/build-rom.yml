@@ -1,0 +1,117 @@
+name: UN1CA d2s One UI 9 CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      build_rom:
+        description: 'Run full ROM build & offline validation (requires ~50 GB free runner disk)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  lint:
+    name: Shell & Python Syntax / Validation Check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install lint tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck python3
+
+      - name: Check bash syntax on custom scripts & mods
+        run: |
+          bash -n buildenv.sh
+          bash -n scripts/make_rom.sh
+          bash -n scripts/apktool.sh
+          bash -n scripts/extract_fw.sh
+          bash -n scripts/download_fw.sh
+          bash -n scripts/internal/build_flashable_zip.sh
+          bash -n unica/configs/essi85.sh
+          bash -n unica/configs/version.sh
+          bash -n target/d2s/config.sh
+          bash -n unica/mods/s26u_exynos9825_compat/customize.sh
+          bash -n unica/mods/performance_d2s/customize.sh
+          bash -n unica/mods/csc/customize.sh
+          bash -n unica/patches/rro/customize.sh
+          bash -n unica/patches/spen/customize.sh
+          bash -n unica/patches/stock_blobs/customize.sh
+          bash -n target/d2s/patches/android16_compat/customize.sh
+
+      - name: Check Python syntax on validators & metadata normalizer
+        run: |
+          python3 -m py_compile \
+            scripts/internal/dex_inventory.py \
+            scripts/internal/normalize_scuti_metadata.py \
+            scripts/internal/validate_work_dir.py \
+            scripts/internal/validate_multilib_firmware.py \
+            scripts/internal/validate_audio_contract.py \
+            scripts/internal/validate_vintf_compat.py \
+            scripts/internal/validate_elf32_closure.py
+
+      - name: ShellCheck on newly added modules
+        run: |
+          shellcheck -S warning \
+            unica/mods/s26u_exynos9825_compat/customize.sh \
+            unica/mods/performance_d2s/customize.sh || true
+
+  build-rom:
+    name: Build UN1CA d2s One UI 9 ROM
+    if: github.event_name == 'workflow_dispatch' && inputs.build_rom == true
+    needs: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            apksigner erofs-utils brotli lz4 p7zip-full e2fsprogs zip unzip xxd \
+            binutils-aarch64-linux-gnu attr bc bison flex jq rsync xmlstarlet \
+            openjdk-21-jdk-headless cmake ninja-build build-essential clang lld \
+            zstd pcre2-utils android-sdk-libsparse-utils protobuf-compiler \
+            libbrotli-dev liblz4-dev libzstd-dev libprotobuf-dev libpcre2-dev \
+            libssl-dev zlib1g-dev
+
+      - name: Build host tools
+        run: ./external/make.sh
+
+      - name: Download, extract, assemble, validate, and package ROM
+        env:
+          IMPULSE_DONOR_API: "37"
+          IMPULSE_DONOR_RELEASE: "17"
+          IMPULSE_DONOR_BUILD: "S948BXXS7BZL3/S948BOXM7BZL3/S948BXXS7BZL3/S948BXXS7BZL3"
+          INCLUDE_KERNELSU_MANAGER: "false"
+          PATCH_DRIFT_POLICY: "skip"
+          APKTOOL_PARALLEL_JOBS: "2"
+          APKTOOL_THREAD_COUNT: "4"
+        run: |
+          source buildenv.sh d2s
+          ./scripts/download_fw.sh
+          ./scripts/extract_fw.sh
+          ./scripts/make_rom.sh --force
+
+      - name: Upload checksum & validation reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: un1ca-d2s-oneui9-reports
+          path: |
+            out/UN1CA_d2s_*.zip.sha256
+            out/*_validation.json

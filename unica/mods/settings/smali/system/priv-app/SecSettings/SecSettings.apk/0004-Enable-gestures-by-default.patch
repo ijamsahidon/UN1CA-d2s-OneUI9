@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ImpulseROM <noreply@localhost>
+Subject: [PATCH] Enable gestures by default
+
+NavigationBarSettingsUtil.isGestureDefault() returns true (stock: China models only).
+The old body stays as dead code so the DEX inventory is unchanged.
+Rebased onto One UI 8.5 DZF3.
+---
+ smali_classes5/com/samsung/android/settings/navigationbar/NavigationBarSettingsUtil.smali | changed
+ 1 file changed
+
+--- a/smali_classes5/com/samsung/android/settings/navigationbar/NavigationBarSettingsUtil.smali
++++ b/smali_classes5/com/samsung/android/settings/navigationbar/NavigationBarSettingsUtil.smali
+@@ -121,6 +121,10 @@
+ .method public static isGestureDefault()Z
+     .locals 3
+ 
++    const/4 v0, 0x1
++
++    return v0
++
+     const-string/jumbo v0, "ro.product.first_api_level"
+ 
+     const/4 v1, 0x0
+-- 
+2.43.0
+

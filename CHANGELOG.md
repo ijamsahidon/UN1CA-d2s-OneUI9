@@ -1,0 +1,144 @@
+# EternityROM changelog
+
+## 5.5
+- Updated to August SPL (S721BXXS7BYH1)
+- Resolved Bluetooth regression issues
+- Upstreamed build system:
+  - Thanks [majaahh](https://github.com/majaahh)
+  - Thanks [salvogiangri](https://github.com/salvogiangri)
+- Add Signature patch:
+  - More secure
+  - Allow to edit /res for apks
+  - Thanks [salvogiangri](https://github.com/salvogiangri)
+- OneUI 7 icon for SamsungCamera
+- Fixed 16MP UW:
+  - Since OneUI 5.0 our UW was running in 12mp mode
+  - Thanks [Mesazane](https://github.com/Mesazane)
+
+## 5.4
+- Updated to July SPL (S721BXXS6BYF5)
+- Upstreamed KernelSU-Next to v1.0.9
+- Reverted EGL to r32p1:
+  - Fixed back portrait
+  - Resolveed green flickering when switching lens
+  - No performance downside
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+- Fixed 4 digits pin auto unlock
+- Enabled compression for /data
+- Improveed EAD patches:
+  - Camera indicator no longer lights up randomly
+- Downgraded SamsungCamera to OneUI 6.1.1:
+  - Fixed 0.5x zoom
+  - No regressions compared to OneUI 7.0
+  - Thanks [PeterKnecht93](https://github.com/PeterKnecht93)
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+  - Thanks [Anan Jaser](https://github.com/ananjaser1211)
+  - Thanks [duhansysl](https://github.com/duhansysl)
+- Tweaks:
+  - Fixed applock on non-sm_cn devices
+  - Improved NFC cases support
+  - Enabled FS Verity
+  - Disabled OPP profile
+  - Slightly revised debloat list
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+
+## 5.3
+- Rebased on SM-S721B (S24 FE):
+  - Smoother, faster and lighter
+  - Ported missing features, such as EnvironmentAdaptiveDisplay
+- Upstream KernelSU-Next to v1.0.8
+- Fixed Routines beeing blank
+- Slight rework of the debloat list
+- Fixed the ROM name in Settings
+- Fixed HDR10+ recording:
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+- S25 Ultra CSCs and Sounds:
+  - S24 FE is missing some CSCs
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+- Fixed Hotwords
+- General cleanup in the build system
+
+## 5.2
+- Update to June SPL (S926BXXS7BYEC)
+- Fixed Secure Folder
+- Improve status bar padding for Note10+
+- Experimental:
+  - Try to improve low signal on LTE
+  - Thanks Freerunner4ever
+- Resolve camera crashing:
+  - This was a regression over v5.0
+
+## 5.1
+- Update to May SPL (S926BXXU6BYE7)
+- Upstream KernelSU-Next to v1.0.7
+- Fixed SPen support:
+  - No, AirAction is still broken
+- Add NFC cases support
+- Import S24 Ultra dynamic wallpapers
+- Use EroFS for non-system partitions:
+  - Better performance
+- Improve HFR patch:
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+- Add GoodLock options for gestures by default:
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+- Enable Wi-Fi 6 hotspot:
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+- Tweaks:
+  - OneUI 7 boot animation
+  - Disable ASKS
+  - Disable ACH
+  - Enable cached app freezer
+  - Add support for UFFD
+  - Minor fixup for GameBooster
+  - Remove renderscript (deprecated)
+  - Use IncrementalFS
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+
+## 5.0
+- One UI 7 support
+- Opensource the project:
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT) [Salvo Giangreco](https://github.com/salvogiangri) for UN1CA & ExtremeROM!
+- Rebased on SM-S926B (S24+)
+- Switched to erofs:
+  - Improve responsiveness
+  - Faster loading time
+- Added KSU Next support
+- Add S25 fancy AI features:
+  - Now Brief
+  - Voice Eraser
+- Zygote is now running in 64bits only:
+  - Better performance
+  - Gain free space without 32bits libs
+- Upstreamed Kernel to 4.14.356 to allow compatibility:
+  - Fix bootlooping issues
+  - Updated F2FS drivers
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+- Vulkan API enabled natively by default:
+  - Better performance and power usage
+  - Some apps may still run on OpenGL
+- Fixed artifacts when using Vulkan:
+  - L1 is temporally disabled
+- Fix Samsung Camera:
+  - 0.5x is still broken
+  - Look at the issues section for more info
+- Improved Deknox 
+  - Thanks [ExtremeXT](https://github.com/ExtremeXT)
+- Reworked debloat list:
+  - ARemojis are back!
+  - Language packs working now
+- Add adaptative color tone
+- Fix SmartThings tile beeing inactive
+  - Thanks [Duhań](https://github.com/duhansysl)
+- Preload Samsung apps:
+  - They can be unistalled!
+  - Calculator
+  - Notes
+  - Voice Recording
+  - Samsung Internet
+- Improve non-QHD devices resolution accuracy 
+- Bringback Outdoor mode
+- Extra Brightness visually supported:
+  - Screen max brightness is the same, just the logic was applied
+- More Battery Info reverted due to unreliability
+- Switched from SmartManager to DeviceCare
+

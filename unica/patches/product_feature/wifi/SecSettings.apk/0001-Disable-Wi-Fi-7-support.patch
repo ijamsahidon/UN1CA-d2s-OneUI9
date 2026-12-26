@@ -1,0 +1,23 @@
+From ab2a0ebf103f4dc0c9a339f8947e7deb4348e498 Mon Sep 17 00:00:00 2001
+From: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
+Date: Sun, 27 Apr 2025 20:16:32 +0300
+Subject: [PATCH] Disable Wi-Fi 7 support
+
+Early-return false while keeping the stock body as dead code so classes4.dex
+preserves its exact lossless DEX method inventory.
+---
+--- a/smali_classes4/com/samsung/android/wifitrackerlib/SemWifiUtils.smali
++++ b/smali_classes4/com/samsung/android/wifitrackerlib/SemWifiUtils.smali
+@@ -913,6 +913,10 @@
+ .method public static isSupportedWifi7(Landroid/content/Context;)Z
+     .locals 3
+ 
++    const/4 v0, 0x0
++
++    return v0
++
+     const-string v0, "wifi"
+ 
+     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-- 
+2.45.2

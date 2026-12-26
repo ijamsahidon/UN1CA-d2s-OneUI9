@@ -1,0 +1,4 @@
+id=s26u_exynos9825_compat
+name=Galaxy S26 Ultra (SM8850) to Exynos 9825 Compatibility & Galaxy AI Cloud-Fallback
+author=UN1CA-d2s-OneUI9
+description=Strips SM8850/QTI system conflicts and routes unsupported S26 Ultra local NPU LLM workloads to Samsung Cloud fallback for Exynos 9825 stability.

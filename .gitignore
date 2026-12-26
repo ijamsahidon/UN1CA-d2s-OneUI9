@@ -1,4 +1,6 @@
 out/
+external/*/
+!external/make.sh
 
 # Python cache files
 __pycache__/
